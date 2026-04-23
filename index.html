@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Mogul: Fashion Designer</title>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #2f3542;
+            --accent: #70a1ff;
+            --bg: #f1f2f6;
+            --success: #2ed573;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #game-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+        }
+
+        .screen { display: none; }
+        .active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--secondary); margin-bottom: 0.5rem; font-size: 2rem; }
+        h2 { color: var(--secondary); margin-top: 0; }
+        p { color: #57606f; line-height: 1.6; }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.2s;
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            background: #ff6b81;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .item-card {
+            border: 2px solid #dfe4ea;
+            padding: 20px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+        }
+
+        .item-card:hover {
+            border-color: var(--accent);
+            background: #f8fbff;
+        }
+
+        .item-card.selected {
+            border-color: var(--primary);
+            background: #fff0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #dfe4ea;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        #progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .result-summary {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .score-value {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin: 10px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--success);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div class="progress-bar">
+        <div id="progress-fill"></div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+        <span style="font-size: 4rem;">👗</span>
+        <h1>Brand Mogul</h1>
+        <p>Bangun brand fashion impianmu dari nol. Ambil keputusan strategis dan jadilah desainer papan atas!</p>
+        <button class="btn" onclick="startGame()">Mulai Karir</button>
+    </div>
+
+    <!-- Level 1 -->
+    <div id="level1" class="screen">
+        <h2>Level 1: Identitas Visual</h2>
+        <p>Pilih palet warna utama untuk koleksi pertama brand kamu:</p>
+        <div class="option-grid">
+            <div class="item-card" onclick="selectOption(this, 1, 'Pastel Dreams', 10)">🌸 <span>Pastel Dreams</span></div>
+            <div class="item-card" onclick="selectOption(this, 1, 'Cyberpunk Neon', 15)">⚡ <span>Cyberpunk Neon</span></div>
+            <div class="item-card" onclick="selectOption(this, 1, 'Classic Minimalist', 20)">🖤 <span>Minimalist</span></div>
+            <div class="item-card" onclick="selectOption(this, 1, 'Royal Gold', 15)">👑 <span>Royal Gold</span></div>
+        </div>
+        <button id="btn-1" class="btn" onclick="nextLevel(2)" disabled>Kunci Warna</button>
+    </div>
+
+    <!-- Level 2 -->
+    <div id="level2" class="screen">
+        <h2>Level 2: Workshop Desain</h2>
+        <p>Pilih jenis pakaian yang akan menjadi "Hero Product" kamu:</p>
+        <div class="option-grid">
+            <div class="item-card" onclick="selectOption(this, 2, 'Oversized Hoodie', 15)">🧥 <span>Oversized Hoodie</span></div>
+            <div class="item-card" onclick="selectOption(this, 2, 'Silk Evening Dress', 25)">👗 <span>Silk Dress</span></div>
+            <div class="item-card" onclick="selectOption(this, 2, 'Techwear Joggers', 20)">👖 <span>Tech Joggers</span></div>
+            <div class="item-card" onclick="selectOption(this, 2, 'Vintage Blazer', 20)">👔 <span>Vintage Blazer</span></div>
+        </div>
+        <button id="btn-2" class="btn" onclick="nextLevel(3)" disabled>Mulai Produksi</button>
+    </div>
+
+    <!-- Level 3 -->
+    <div id="level3" class="screen">
+        <h2>Level 3: The Runway</h2>
+        <p>Pilih strategi pemasaran untuk peluncuran brand:</p>
+        <div class="option-grid">
+            <div class="item-card" onclick="selectOption(this, 3, 'Viral TikTok', 20)">📱 <span>Viral TikTok</span></div>
+            <div class="item-card" onclick="selectOption(this, 3, 'Pop-up Store', 15)">🏬 <span>Pop-up Store</span></div>
+            <div class="item-card" onclick="selectOption(this, 3, 'Paris Runway', 30)">👠 <span>Paris Runway</span></div>
+            <div class="item-card" onclick="selectOption(this, 3, 'Star Endorsement', 25)">⭐ <span>Star Endorsement</span></div>
+        </div>
+        <button id="btn-3" class="btn" onclick="showResult()" disabled>Lihat Hasil Akhir</button>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="screen">
+        <h2>🎉 Karir Dimulai!</h2>
+        <p>Selamat! Brand kamu telah resmi diluncurkan ke pasar.</p>
+        
+        <div class="score-value" id="final-score">0</div>
+        <div id="rank-badge" class="badge">Rising Star</div>
+
+        <div class="result-summary">
+            <strong>Detail Brand:</strong><br>
+            • Tema: <span id="summary-theme">-</span><br>
+            • Produk Utama: <span id="summary-product">-</span><br>
+            • Strategi: <span id="summary-marketing">-</span>
+        </div>
+
+        <p id="feedback-text"></p>
+        
+        <button class="btn" onclick="resetGame()">Mulai Brand Baru</button>
+    </div>
+</div>
+
+<script>
+    let currentScore = 0;
+    let selections = {
+        1: "",
+        2: "",
+        3: ""
+    };
+
+    function updateProgress(step) {
+        const fill = document.getElementById('progress-fill');
+        fill.style.width = (step * 25) + "%";
+    }
+
+    function startGame() {
+        showScreen('level1');
+        updateProgress(1);
+    }
+
+    function selectOption(element, level, value, points) {
+        // Hapus seleksi lama di level yang sama
+        const cards = element.parentElement.querySelectorAll('.item-card');
+        cards.forEach(card => card.classList.remove('selected'));
+        
+        // Pilih yang baru
+        element.classList.add('selected');
+        
+        // Simpan data (kita simpan poin juga untuk kalkulasi akhir)
+        selections[level] = { name: value, score: points };
+        
+        // Aktifkan tombol lanjut
+        document.getElementById(`btn-${level}`).disabled = false;
+    }
+
+    function nextLevel(levelNumber) {
+        showScreen(`level${levelNumber}`);
+        updateProgress(levelNumber);
+    }
+
+    function showScreen(screenId) {
+        const screens = document.querySelectorAll('.screen');
+        screens.forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function showResult() {
+        const totalScore = selections[1].score + selections[2].score + selections[3].score;
+        
+        document.getElementById('final-score').innerText = totalScore;
+        document.getElementById('summary-theme').innerText = selections[1].name;
+        document.getElementById('summary-product').innerText = selections[2].name;
+        document.getElementById('summary-marketing').innerText = selections[3].name;
+
+        let rank = "";
+        let feedback = "";
+
+        if(totalScore >= 70) {
+            rank = "Global Fashion Icon";
+            feedback = "Luar biasa! Brand kamu menjadi perbincangan di seluruh dunia. Kamu adalah legenda fashion berikutnya!";
+        } else if(totalScore >= 50) {
+            rank = "Trendsetter";
+            feedback = "Kerja bagus! Produk kamu laku keras di butik ternama dan banyak influencer mulai memakainya.";
+        } else {
+            rank = "Indie Designer";
+            feedback = "Awal yang baik! Brand kamu memiliki komunitas kecil yang setia. Teruslah bereksperimen dengan desainmu!";
+        }
+
+        document.getElementById('rank-badge').innerText = rank;
+        document.getElementById('feedback-text').innerText = feedback;
+        
+        showScreen('result-screen');
+        updateProgress(4);
+    }
+
+    function resetGame() {
+        currentScore = 0;
+        selections = { 1: "", 2: "", 3: "" };
+        
+        // Reset tombol
+        for(let i=1; i<=3; i++) {
+            document.getElementById(`btn-${i}`).disabled = true;
+            const cards = document.querySelectorAll(`#level${i} .item-card`);
+            cards.forEach(c => c.classList.remove('selected'));
+        }
+        
+        showScreen('start-screen');
+        updateProgress(0);
+    }
+</script>
+
+</body>
+</html>
